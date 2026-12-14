@@ -119,6 +119,16 @@ function on_mcm_load()
                 }
             },
             {
+                id = "furniture",
+                sh = true,
+                gr = {
+                    {id = "title", type = "slide", link = "ui_options_slider_economy_diff", text = "ui_mcm_title_oleh_sounds_furniture", size = {512, 50}, spacing = 20},
+
+                    {id = "enabled_furniture_placement", type = "check", val = 1, def = true},
+                    {id = "volume_furniture_placement", type = "track", val = 2, min = 0, max = 2, step = 0.05, def = 1},
+                }
+            },
+            {
                 id = "environment",
                 sh = true,
                 gr = {

@@ -15,6 +15,9 @@
 	<string id="ui_mcm_menu_inventory">
 		<text>Inventory</text>
 	</string>
+	<string id="ui_mcm_menu_furniture">
+		<text>Furniture Placement</text>
+	</string>
 	<string id="ui_mcm_title_oleh_sounds_general">
 		<text>General Settings</text>
 	</string>
@@ -32,6 +35,15 @@
 	</string>
 	<string id="ui_mcm_title_oleh_sounds_inventory">
 		<text>Inventory Sounds</text>
+	</string>
+	<string id="ui_mcm_title_oleh_sounds_furniture">
+		<text>Furniture Sounds</text>
+	</string>
+	<string id="ui_mcm_oleh_sounds_furniture_enabled_furniture_placement">
+		<text>Enable Furniture Placement Sounds</text>
+	</string>
+	<string id="ui_mcm_oleh_sounds_furniture_volume_furniture_placement">
+		<text>Furniture Placement Volume</text>
 	</string>
 
 	<string id="ui_mcm_oleh_sounds_general_grass_patch">
