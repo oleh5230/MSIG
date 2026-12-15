@@ -198,6 +198,13 @@
 		<text>GAMMA Inventory Sounds</text>
 	</string>
 
+	<string id="ui_mcm_oleh_sounds_inventory_enabled_inventory_open_close">
+		<text>Enable Inventory Open/Close Sounds</text>
+	</string>
+	<string id="ui_mcm_oleh_sounds_inventory_volume_inventory_open_close">
+		<text>Inventory Open/Close Sounds Volume</text>
+	</string>
+
 	<string id="ui_mcm_oleh_sounds_inventory_enabled_inventory_pickup">
 		<text>Enable Item Inventory Sounds</text>
 	</string>
