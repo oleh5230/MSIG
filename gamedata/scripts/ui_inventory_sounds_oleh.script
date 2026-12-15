@@ -37,16 +37,17 @@ local last_body = 0
 local last_moveall = 0
 local time_snd_prev = 0
 local enabled_open_close = true
-local volume_open_close = 2
+local volume_open_close = 1
 
 local function load_mcm_options()
     if ui_mcm and oleh_sounds_mcm and oleh_sounds_mcm.on_mcm_load then
-        enabled_open_close = ui_mcm.get("oleh_sounds/inventory/enabled_inventory_open_close") ~= false
+        enabled_open_close = ui_mcm.get("oleh_sounds/inventory/enabled_inventory_open_close")
         volume_open_close = ui_mcm.get("oleh_sounds/inventory/volume_inventory_open_close") or 1
     elseif ui_mcm and oleh_misc_sounds_mcm and oleh_misc_sounds_mcm.on_mcm_load then
-        enabled_open_close = ui_mcm.get("oleh_misc_sounds/enabled_inventory_open_close") ~= false
+        enabled_open_close = ui_mcm.get("oleh_misc_sounds/enabled_inventory_open_close")
         volume_open_close = ui_mcm.get("oleh_misc_sounds/volume_inventory_open_close") or 1
     end
+    if enabled_open_close == nil then enabled_open_close = true end
 end
 
 function on_game_start()
@@ -54,24 +55,13 @@ function on_game_start()
     load_mcm_options()
 end
 
-local function play_snd_open(self)
-    local tg = time_global()
-    if enabled_open_close and tg > time_snd_prev + 200 then
-        local roll = math.random(#sounds_open)
-        if roll == last_open then
-            roll = last_open % #sounds_open + 1
-        end
-        last_open = roll
-        local snd_open = sounds_open[roll]
-        snd_open.volume = volume_open_close
-        self:PlaySND(snd_open)
-    end
-end
-
 LMode_Init = ui_inventory.UIInventory.LMode_Init
 ui_inventory.UIInventory.LMode_Init = function(self, obj)
+    LMode_Init(self, obj)
+
     local tg = time_global()
     if enabled_open_close and tg > time_snd_prev + 200 then
+
         if obj and IsStalker(obj) then
             local roll = math.random(#sounds_body)
             if roll == last_body then
@@ -82,40 +72,90 @@ ui_inventory.UIInventory.LMode_Init = function(self, obj)
             local snd_open = sounds_body[roll]
             snd_open.volume = volume_open_close
             self:PlaySND(snd_open)
+            time_snd_prev = tg
+
         else
-            play_snd_open(self)
+            local roll = math.random(#sounds_open)
+            if roll == last_open then
+                roll = last_open % #sounds_open + 1
+            end
+            last_open = roll
+
+            local snd_open = sounds_open[roll]
+            snd_open:play(db.actor,0,sound_object.s2d)
+            snd_open.volume = volume_open_close
+            time_snd_prev = tg
         end
-        time_snd_prev = tg
     end
-    LMode_Init(self, obj)
 end
 
 IMode_Init = ui_inventory.UIInventory.IMode_Init
 ui_inventory.UIInventory.IMode_Init = function(self, ...)
     IMode_Init(self, ...)
-    if not (ui_mcm and ui_mcm.get("fddar/backpack/enable")) then
-        play_snd_open(self)
+
+    local tg = time_global()
+    if enabled_open_close and tg > time_snd_prev + 200 then
+        if ui_mcm and not ui_mcm.get("fddar/backpack/enable") then
+            local roll = math.random(#sounds_open)
+            if roll == last_open then
+                roll = last_open % #sounds_open + 1
+            end
+            last_open = roll
+
+            local snd_open = sounds_open[roll]
+            snd_open:play(db.actor,0,sound_object.s2d)
+            snd_open.volume = volume_open_close
+            time_snd_prev = tg
+        end
     end
 end
 
 TMode_Init = ui_inventory.UIInventory.TMode_Init
 ui_inventory.UIInventory.TMode_Init = function(self, ...)
     TMode_Init(self, ...)
-    play_snd_open(self)
+
+    local tg = time_global()
+    if enabled_open_close and tg > time_snd_prev + 200 then
+        local roll = math.random(#sounds_open)
+        if roll == last_open then
+            roll = last_open % #sounds_open + 1
+        end
+        last_open = roll
+
+        local snd_open = sounds_open[roll]
+        snd_open:play(db.actor,0,sound_object.s2d)
+        snd_open.volume = volume_open_close
+        time_snd_prev = tg
+    end
 end
 
 RMode_Init = ui_inventory.UIInventory.RMode_Init
 ui_inventory.UIInventory.RMode_Init = function(self, ...)
     RMode_Init(self, ...)
-    play_snd_open(self)
+
+    local tg = time_global()
+    if enabled_open_close and tg > time_snd_prev + 200 then
+        local roll = math.random(#sounds_open)
+        if roll == last_open then
+            roll = last_open % #sounds_open + 1
+        end
+        last_open = roll
+
+        local snd_open = sounds_open[roll]
+        snd_open:play(db.actor,0,sound_object.s2d)
+        snd_open.volume = volume_open_close
+        time_snd_prev = tg
+    end
 end
 
 Close = ui_inventory.UIInventory.Close
 ui_inventory.UIInventory.Close = function(self, ...)
+    Close(self, ...)
+
     local tg = time_global()
     if enabled_open_close
     and tg > time_snd_prev + 200
-    and not (ui_mcm and ui_mcm.get("fddar/backpack/enable")) then
+    and ui_mcm and not ui_mcm.get("fddar/backpack/enable") then
         local roll = math.random(#sounds_close)
         if roll == last_close then
             roll = last_close % #sounds_close + 1
@@ -123,11 +163,10 @@ ui_inventory.UIInventory.Close = function(self, ...)
         last_close = roll
 
         local snd_close = sounds_close[roll]
+        snd_close:play(db.actor,0,sound_object.s2d)
         snd_close.volume = volume_open_close
-        self:PlaySND(snd_close)
         time_snd_prev = tg
     end
-    Close(self, ...)
 end
 
 -- play 'move all' items sound
@@ -144,9 +183,10 @@ ui_inventory.UIInventory.LMode_TakeAll = function(self, ...)
         end
         last_moveall = roll
 
-        self:PlaySND(sounds_moveall[roll])
+        sounds_moveall[roll]:play(db.actor,0,sound_object.s2d)
         time_snd_prev = tg
 	end
+
     LMode_TakeAll(self, ...)
 end
 
@@ -163,8 +203,9 @@ ui_inventory.UIInventory.LMode_PutAll = function(self, ...)
         end
         last_moveall = roll
 
-        self:PlaySND(sounds_moveall[roll])
+        sounds_moveall[roll]:play(db.actor,0,sound_object.s2d)
         time_snd_prev = tg
 	end
+
     LMode_PutAll(self, ...)
 end
