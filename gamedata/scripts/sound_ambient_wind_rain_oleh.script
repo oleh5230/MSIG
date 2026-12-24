@@ -60,16 +60,16 @@ function sound_ambient.update_rain_helm_sound(underground, indoor, rain_factor, 
 			vol_med	= clamp(vol_med - step,0,1)
 			vol_big	= clamp(vol_big - step,0,1)
 
-			if rain_factor > 0.41 then
+			if rain_factor > 0.4 then
 				vol_int = clamp(vol_int + step,0,rain_factor * volume_indoor_rain)
 			end
 
 		else
-			if rain_factor > 0.81 then
+			if rain_factor > 0.8 then
 				vol_low = clamp(vol_low - step,0,1)
 				vol_med	= clamp(vol_med - step,0,1)
 				vol_big	= clamp(vol_big + step,0,vol * volume_outdoor_rain)
-			elseif rain_factor > 0.41 then
+			elseif rain_factor > 0.4 then
 				vol_low = clamp(vol_low - step,0,1)
 				vol_med	= clamp(vol_med + step,0,vol * volume_outdoor_rain)
 				vol_big	= clamp(vol_big - step,0,1)
@@ -242,7 +242,7 @@ function sound_ambient.actor_on_update()
 	if tg > weather_update_tg + 999 then
 		weather_update_tg = tg
 
-		rain_factor = math.floor(level.rain_factor() * 100) / 100
+		rain_factor = math.ceil(level.rain_factor() * 100) / 100
 		wind_velocity = weather.get_value_numric("wind_velocity") or 0
 	end
 
